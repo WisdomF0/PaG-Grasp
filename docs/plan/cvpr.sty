@@ -1,0 +1,42 @@
+% LOCAL CVPR-COMPATIBLE FALLBACK -- NOT THE OFFICIAL CVPR AUTHOR KIT FILE.
+% Replace with cvpr.sty from CVPR2026-v1(latex):
+% https://github.com/cvpr-org/author-kit/releases/tag/CVPR2026-v1%28latex%29
+% This fallback is provided so both documents build offline.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cvpr}[2026/11/20 CVPR-like offline preview style]
+\RequirePackage{times}
+\RequirePackage{graphicx}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{booktabs}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{xcolor}
+\RequirePackage[format=plain,labelformat=simple,labelsep=period,font=small]{caption}
+\RequirePackage[hyphens]{url}
+\RequirePackage{etoolbox}
+\RequirePackage{silence}
+\DeclareOption{review}{\pagestyle{plain}}
+\DeclareOption{pagenumbers}{\pagestyle{plain}}
+\ProcessOptions\relax
+% Official CVPR print-area dimensions, approximated typography for offline build.
+\setlength{\textheight}{8.875in}
+\setlength{\textwidth}{6.875in}
+\setlength{\columnsep}{0.3125in}
+\setlength{\topmargin}{0in}
+\setlength{\headheight}{0in}
+\setlength{\headsep}{0in}
+\setlength{\parindent}{1pc}
+\setlength{\oddsidemargin}{-0.1875in}
+\setlength{\evensidemargin}{-0.1875in}
+\setlength{\footskip}{0.35in}
+\setlength{\parskip}{0pt}
+\setlength{\bibsep}{1pt plus 1pt minus 1pt}
+\makeatletter
+\renewcommand{\maketitle}{%
+ \twocolumn[{\centering\vspace{0.10in}{\LARGE\bfseries\@title\par}\vspace{9pt}{\normalsize\@author\par}\vspace{13pt}}]}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{2.3ex plus .4ex}{1ex}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{1.7ex plus .3ex}{.7ex}{\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}{1.1ex plus .2ex}{.5ex}{\normalfont\normalsize\bfseries}}
+\AtBeginDocument{\pagestyle{empty}}
+\makeatother
+\endinput

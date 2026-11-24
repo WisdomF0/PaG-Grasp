@@ -1,0 +1,44 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Vuong et~al.(2024)Vuong, Vu, Huang, Nguyen, Le, Vo, and
+  Nguyen]{vuong2024lgd}
+An~Dinh Vuong, Minh~Nhat Vu, Baoru Huang, Nghia Nguyen, Hieu Le, Thieu Vo, and
+  Anh Nguyen.
+\newblock Language-driven grasp detection.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 17902--17912, 2024.
+
+\bibitem[Vo et~al.(2024)Vo, Vu, Huang, Vuong, Le, Vo, and
+  Nguyen]{vo2024maskgrasp}
+T.~V. Vo, M.~N. Vu, B.~Huang, A.~Vuong, N.~Le, T.~Vo, and A.~Nguyen.
+\newblock Language-driven grasp detection with mask-guided attention.
+\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
+  Systems}, 2024.
+
+\bibitem[Bhat et~al.(2025)]{bhat2025maple}
+Vineet Bhat et~al.
+\newblock Maplegrasp: Mask-guided feature pooling for language-driven efficient
+  robotic grasping, 2025.
+
+\bibitem[Xiao et~al.(2024)Xiao, Wu, Xu, Dai, Hu, Lu, Zeng, Liu, and
+  Yuan]{xiao2024florence}
+Bin Xiao, Haiping Wu, Weijian Xu, Xiyang Dai, Houdong Hu, Yumao Lu, Michael
+  Zeng, Ce~Liu, and Lu~Yuan.
+\newblock Florence-2: Advancing a unified representation for a variety of
+  vision tasks.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 4818--4829, 2024.
+
+\bibitem[Oquab et~al.(2024)Oquab, Darcet, Moutakanni, Vo, Szafraniec,
+  et~al.]{oquab2024dinov2}
+Maxime Oquab, Timoth{\'e}e Darcet, Th{\'e}o Moutakanni, Huy Vo, Marc
+  Szafraniec, et~al.
+\newblock Dinov2: Learning robust visual features without supervision.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+
+\end{thebibliography}
