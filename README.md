@@ -4,6 +4,8 @@
 
 PaG-Grasp uses frozen Florence-2-large-ft for phrase grounding and a prompt vector, and frozen DINOv2-S/14 for image patches. A learned visual adapter feeds a prompt-conditioned semantic head and a language-independent geometry head. Their score maps select one legal rotated grasp rectangle `(x, y, width, height, angle)` in source-image coordinates. The selected inference model uses no depth image, grasp queries or deformable attention.
 
+**Submission PDF:** [Yaohui_Feng.pdf](Yaohui_Feng.pdf). The LaTeX source is in [paper_dense/](paper_dense/).
+
 ![PaG-Grasp architecture](paper_dense/pipeline.png)
 
 ## Results

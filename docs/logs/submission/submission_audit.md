@@ -16,3 +16,7 @@
 - Published split copies have the SHA-256 values in `split_sha256.txt`; the protected checkpoint hash is unchanged.
 
 Only the named paper PDF is intended to be emailed to HR, as the programming-test instructions request. The GitHub repository hosts source and supporting material.
+
+## Publication
+
+The source and named PDF were pushed to the public repository at `https://github.com/WisdomF0/PaG-Grasp` on branch `main`. The main submission implementation is commit `02f603ba55fde7a3b96eabf785986a20c20d5014`; `git ls-remote` matched this commit immediately after the first push, and the repository was accessible without signing in. The final PDF is also available locally at the repository root as `Yaohui_Feng.pdf`.
