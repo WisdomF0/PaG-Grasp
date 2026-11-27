@@ -1,0 +1,54 @@
+[
+  {
+    "category": "both_success",
+    "scene_id": "030dceef81f5b228e5531c1bd984cd28f83e7793b41560a5cb47273bba33e1be",
+    "a": "030dceef81f5b228e5531c1bd984cd28f83e7793b41560a5cb47273bba33e1be_0_0",
+    "b": "030dceef81f5b228e5531c1bd984cd28f83e7793b41560a5cb47273bba33e1be_1_0",
+    "success_a": true,
+    "success_b": true,
+    "mask_iou": 0.0,
+    "prompt_a": "Lift pencil by its wooden or plastic.",
+    "box_hit_1": true,
+    "prompt_b": "Grasp apple at its skin.",
+    "box_hit_2": true
+  },
+  {
+    "category": "partial_success",
+    "scene_id": "005b503d1291563aeabd3fbcd2c71812fbaf5553989c1fe794b51269496d6e2a",
+    "a": "005b503d1291563aeabd3fbcd2c71812fbaf5553989c1fe794b51269496d6e2a_0_0",
+    "b": "005b503d1291563aeabd3fbcd2c71812fbaf5553989c1fe794b51269496d6e2a_1_0",
+    "success_a": true,
+    "success_b": false,
+    "mask_iou": 0.0,
+    "prompt_a": "Lift pencil by its wooden or plastic.",
+    "box_hit_1": true,
+    "prompt_b": "Grasp apple at its skin.",
+    "box_hit_2": false
+  },
+  {
+    "category": "both_fail_box_miss",
+    "scene_id": "03a5e13bb24b10523254f4d42808d84dd8b4c64535c70afb8f5f5964e3e3840e",
+    "a": "03a5e13bb24b10523254f4d42808d84dd8b4c64535c70afb8f5f5964e3e3840e_0_0",
+    "b": "03a5e13bb24b10523254f4d42808d84dd8b4c64535c70afb8f5f5964e3e3840e_2_0",
+    "success_a": false,
+    "success_b": false,
+    "mask_iou": 0.0,
+    "prompt_a": "Hold headphones at its earpieces.",
+    "box_hit_1": true,
+    "prompt_b": "Pick up key by its metal or plastic.",
+    "box_hit_2": false
+  },
+  {
+    "category": "both_fail_boxes_hit",
+    "scene_id": "01c9d2b58262a7d2a63f5f5a91ecc296d291640804bb96379d74c45dccef0861",
+    "a": "01c9d2b58262a7d2a63f5f5a91ecc296d291640804bb96379d74c45dccef0861_0_0",
+    "b": "01c9d2b58262a7d2a63f5f5a91ecc296d291640804bb96379d74c45dccef0861_1_0",
+    "success_a": false,
+    "success_b": false,
+    "mask_iou": 0.0,
+    "prompt_a": "Grab eraser on its rubber or material.",
+    "box_hit_1": true,
+    "prompt_b": "Pick up pen by its barrel.",
+    "box_hit_2": true
+  }
+]

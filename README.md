@@ -19,6 +19,23 @@ On a **custom, scene-disjoint** Grasp-Anything++ test subset of 500 scenes and 2
 
 Success@25 requires rotated IoU above 0.25 and angle error below 30° modulo 180° against any valid current-prompt ground-truth grasp. The pair metric requires both prompts to pass. This is a project-specific synthetic subset, **not** the official benchmark or a real-robot success rate. The [two-page paper](paper_dense/main.pdf) reports the protocol, a matched training-only depth ablation, and limitations. Later attempts to improve pair success on a separate development validation split did not pass the prespecified gate; the original checkpoint remains selected ([pair v4](docs/logs/pair_v4/final_decision.md), [pair v5](docs/logs/pair_v5/final_decision.md)).
 
+### Same-split comparisons
+
+The following controls and ablations use the same fixed test prompts, pair file, evaluator and valid-rectangle filtering. The selected checkpoint remains fixed; these test comparisons are descriptive.
+
+| Model | Single Success@25 | Strict pair Success@25 |
+|---|---:|---:|
+| Selected Dense | **55.81%** | **24.41%** |
+| Language-blind Dense | 40.85% | 0.00% |
+| Dense + part-mask loss (weight 1) | 55.30% | 24.59% |
+| 12-epoch Dense, no depth | 55.48% | 24.54% |
+| Dense + depth loss (weight 0.01) | 54.39% | 22.98% |
+| Dense + depth loss (weight 4.0) | 56.03% | 24.11% |
+
+![Same-split single-prompt and strict-pair results with scene-clustered intervals](docs/logs/figures/comparison_rates.png)
+
+The blind control shows that the instructions affect the prediction. Differences among the remaining trained variants are small, and scene-clustered 95% intervals for their paired differences from the selected Dense checkpoint all include zero. [Difference plot](docs/logs/figures/comparison_deltas.png), [full quantitative record](docs/logs/figures/results.md), and [four paired qualitative cases](docs/logs/figures/qualitative_pairs.png) provide counts, uncertainty, and failure examples. Published methods are not plotted beside these scores because their test splits and success rules differ.
+
 ## Setup
 
 Python 3.10 and a CUDA GPU are recommended. The reported runs used an RTX 3090, PyTorch 2.5.1 and the pinned packages in [requirements.txt](requirements.txt). Install a CUDA-compatible PyTorch build for your system, then install the remaining packages:

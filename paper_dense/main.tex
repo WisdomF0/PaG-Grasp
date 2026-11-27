@@ -11,7 +11,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study language-driven planar grasp detection with a dense predictor that separates prompt grounding from grasp geometry. Frozen Florence-2 provides a text-conditioned vector and box prior; frozen DINOv2 supplies visual patches. A small adapter and two spatial heads produce a semantic map and a geometry map whose product selects a legal grasp rectangle. On a custom scene-disjoint \TestScenes-scene Grasp-Anything++ test subset, the selected model reaches \BaseSuccess\% single-prompt success and \BasePair\% conservative two-prompt success. We also test training-only relative-depth supervision against a matched no-depth control. \DepthFinding\ The original dense model remains our selected submission model.
+Language-driven grasp detection must ground an instruction and predict a feasible rectangle. We combine frozen Florence-2 phrase grounding and DINOv2 patches with a small dense adapter and separate semantic and geometry heads. Their score product selects a legal grasp. On a custom \TestScenes-scene Grasp-Anything++ test split, the selected model reaches \BaseSuccess\% single-prompt and \BasePair\% strict two-prompt Success@25. A fixed language-blind control reaches \BlindSuccess\% and \BlindPair\%, respectively. Training-only depth supervision yields a small, uncertain single-prompt change and no pair gain. We retain the original Dense model.
 \end{abstract}
 
 \section{Introduction}
@@ -49,27 +49,37 @@ Only the adapter receives both grasp and depth gradients. The teacher and depth 
 
 The selected checkpoint was trained for five scheduled epochs and chosen by validation loss. For a matched depth study, we train a no-depth control and two depth variants for \EpochBudget\ epochs from the same initialization. All use AdamW, batch size 8, learning rate $3\cdot10^{-4}$, seed 42, and identical cached features and data order. Depth weights 0.01 and 4.0 were fixed using design and training-gradient evidence. We select each run's epoch on development validation before evaluating the fresh test.
 
+The language-blind control uses zero text and a uniform box prior. The mask control adds part-mask loss with weight one. Both were selected on development validation.
+
 \begin{table}[t]
 \centering\small
-\caption{Dense-only results on the fresh custom test split. S@25 and Pair are percentages; the latter uses the same fixed conservative pair set for all rows.}
+\caption{Same-split custom test. Pair success requires both prompts to pass. Blind and mask rows are fixed descriptive controls.}
 \label{tab:results}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
+\begin{tabular}{lcc}
 \toprule
-Model & Val S@25 & Test S@25 & Test Pair \\
+Model & Test S@25 & Test Pair \\
 \midrule
-Protected Dense baseline & \BaseVal & \BaseSuccess & \BasePair \\
-\EpochBudget-epoch Dense, no depth & \LongVal & \LongSuccess & \LongPair \\
-Dense + depth, $\lambda_d=0.01$ & \WeakVal & \WeakSuccess & \WeakPair \\
-Dense + depth, $\lambda_d=4.0$ & \StrongVal & \StrongSuccess & \StrongPair \\
+Selected Dense & \BaseSuccess & \BasePair \\
+Language-blind Dense & \BlindSuccess & \BlindPair \\
+Dense + mask, $\lambda_m=1$ & \MaskSuccess & \MaskPair \\
+\EpochBudget-epoch Dense, no depth & \LongSuccess & \LongPair \\
+Dense + depth, $\lambda_d=0.01$ & \WeakSuccess & \WeakPair \\
+Dense + depth, $\lambda_d=4.0$ & \StrongSuccess & \StrongPair \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.68\columnwidth]{qualitative_pairs.pdf}
+\caption{Same-image prompts. Green: GT; red: prediction; cyan: Florence box. Top: both pass. Bottom: both select the headphones.}
+\label{fig:qualitative}
+\end{figure}
 
 \textbf{Diagnosis.} On 392 conservative validation pairs from 41 scenes, the selected model ranks both target centers correctly in 62.5\% of pairs using the fused score. Forced-GT-center geometry passes IoU $>0.25$ for both prompts in 90.3\%. This diagnostic suggests that locating the correct grasp peak is a larger bottleneck than geometry at labeled centers. Forty sampled pseudo-depth maps show object structure but noisy thin-object boundaries. The 0.01 and 4.0 depth weights yield initial adapter depth/grasp gradient ratios of 0.0023\% and 1.03\%. \ResultInterpretation\
 
 \section{Conclusion}
 PaG-Grasp predicts a planar rectangle from RGB and text using frozen backbones and two dense heads. \ConclusionFinding\ The study uses a custom synthetic split, one seed, and 2D rectangle success rather than robot execution. Code: \url{https://github.com/WisdomF0/PaG-Grasp}.
 
-{\small\bibliographystyle{ieeenat_fullname}\bibliography{refs}}
+{\footnotesize\bibliographystyle{ieeenat_fullname}\bibliography{refs}}
 \end{document}

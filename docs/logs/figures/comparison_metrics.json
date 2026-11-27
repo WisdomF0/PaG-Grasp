@@ -1,0 +1,158 @@
+{
+  "manifest_sha256": "dda8518367c670c47dff83697f7cff9140c0f328e222049fd3f2448acaff858a",
+  "pairs_sha256": "30df42ef02948cdb5e4849c36aee25f93ebcd1fd34bbf6b4e2876f7121fc7616",
+  "bootstrap_draws": 3000,
+  "bootstrap_seed": 42,
+  "prompts": 2754,
+  "scenes": 500,
+  "pairs": 2298,
+  "pair_scenes": 218,
+  "models": {
+    "O0": {
+      "label": "Selected Dense",
+      "prediction_file": "reports/dense_final_original.jsonl",
+      "single_pass": 1537,
+      "single_rate": 0.5580973129992738,
+      "single_ci95": [
+        0.5240028442664503,
+        0.5901118326118326
+      ],
+      "pair_pass": 561,
+      "pair_rate": 0.24412532637075718,
+      "pair_ci95": [
+        0.19076864966949952,
+        0.30035573373052976
+      ]
+    },
+    "blind": {
+      "label": "Language-blind",
+      "prediction_file": "docs/logs/figures/blind_final_predictions.jsonl",
+      "single_pass": 1125,
+      "single_rate": 0.4084967320261438,
+      "single_ci95": [
+        0.3739822725530445,
+        0.4396764535391407
+      ],
+      "pair_pass": 0,
+      "pair_rate": 0.0,
+      "pair_ci95": [
+        0.0,
+        0.0
+      ],
+      "single_delta_vs_O0": -0.14960058097313,
+      "single_delta_ci95": [
+        -0.18291445837818918,
+        -0.11575298665041663
+      ],
+      "pair_delta_vs_O0": -0.24412532637075718,
+      "pair_delta_ci95": [
+        -0.30035573373052976,
+        -0.19076864966949952
+      ]
+    },
+    "mask": {
+      "label": "Mask loss (weight 1)",
+      "prediction_file": "docs/logs/figures/mask_final_predictions.jsonl",
+      "single_pass": 1523,
+      "single_rate": 0.5530137981118374,
+      "single_ci95": [
+        0.5178803389206211,
+        0.5866155013533915
+      ],
+      "pair_pass": 565,
+      "pair_rate": 0.24586597040905134,
+      "pair_ci95": [
+        0.19275481160692245,
+        0.3034232464005097
+      ],
+      "single_delta_vs_O0": -0.005083514887436413,
+      "single_delta_ci95": [
+        -0.019375813187284926,
+        0.008796809259287018
+      ],
+      "pair_delta_vs_O0": 0.001740644038294159,
+      "pair_delta_ci95": [
+        -0.01643289043164388,
+        0.01943525939441245
+      ]
+    },
+    "O0long": {
+      "label": "12-epoch no-depth",
+      "prediction_file": "reports/dense_final_long.jsonl",
+      "single_pass": 1528,
+      "single_rate": 0.5548293391430646,
+      "single_ci95": [
+        0.5223703137514287,
+        0.5885544329527111
+      ],
+      "pair_pass": 564,
+      "pair_rate": 0.2454308093994778,
+      "pair_ci95": [
+        0.19324533586921933,
+        0.3011389567004923
+      ],
+      "single_delta_vs_O0": -0.0032679738562091387,
+      "single_delta_ci95": [
+        -0.026107818080804222,
+        0.02010887449319202
+      ],
+      "pair_delta_vs_O0": 0.0013054830287206332,
+      "pair_delta_ci95": [
+        -0.028280803722730303,
+        0.03218759814082034
+      ]
+    },
+    "O1w": {
+      "label": "Depth (weight 0.01)",
+      "prediction_file": "reports/dense_final_weak.jsonl",
+      "single_pass": 1498,
+      "single_rate": 0.5439360929557008,
+      "single_ci95": [
+        0.5108927510398099,
+        0.5772751394063829
+      ],
+      "pair_pass": 528,
+      "pair_rate": 0.2297650130548303,
+      "pair_ci95": [
+        0.1789279361427611,
+        0.2834681378156051
+      ],
+      "single_delta_vs_O0": -0.014161220043573008,
+      "single_delta_ci95": [
+        -0.03732069862504644,
+        0.009548570795245865
+      ],
+      "pair_delta_vs_O0": -0.014360313315926881,
+      "pair_delta_ci95": [
+        -0.04484398677503792,
+        0.017789569338255293
+      ]
+    },
+    "O1s": {
+      "label": "Depth (weight 4)",
+      "prediction_file": "reports/dense_final_strong.jsonl",
+      "single_pass": 1543,
+      "single_rate": 0.5602759622367466,
+      "single_ci95": [
+        0.5268618065335988,
+        0.5931630663749764
+      ],
+      "pair_pass": 554,
+      "pair_rate": 0.2410791993037424,
+      "pair_ci95": [
+        0.1862643733017279,
+        0.2964846751331349
+      ],
+      "single_delta_vs_O0": 0.002178649237472796,
+      "single_delta_ci95": [
+        -0.015980124911350268,
+        0.02060482418158947
+      ],
+      "pair_delta_vs_O0": -0.003046127067014792,
+      "pair_delta_ci95": [
+        -0.02602978962075144,
+        0.020242044621020073
+      ]
+    }
+  }
+}
