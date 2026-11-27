@@ -1,0 +1,13 @@
+{
+  "status": "exploratory amendment after last-box replacement failed",
+  "observation": "The first Florence box covers 72.38% of strict-pair GT-center occurrences, while the last box covers 61.82%; replacing the first loses too much recall.",
+  "validation_manifest_sha256": "f3593b1da76212e8cbf284bd57b0dc10bae594c13b6c6a17c5a2c9ba95384d70",
+  "candidate_rules": [
+    "max(first prior, 0.5 * last-label-group prior)",
+    "max(first prior, 1.0 * last-label-group prior)",
+    "max(first prior, 0.5 * last-box prior)",
+    "max(first prior, 1.0 * last-box prior)"
+  ],
+  "selection": "Single Success@25 at least baseline and strict pair Success@25 at least +2 percentage points with positive scene-bootstrap 95% lower bound; confirmation on an additional fresh test split if retained.",
+  "previous_final_test_used_to_choose_rule": false
+}

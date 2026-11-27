@@ -1,0 +1,20 @@
+{
+  "adapter": {
+    "tensors": 10,
+    "b1_vs_o0_max_abs": 0.0,
+    "b1_vs_control_max_abs": 0.0,
+    "b1_equal_o0": true
+  },
+  "part": {
+    "tensors": 10,
+    "b1_vs_o0_max_abs": 0.004501147195696831,
+    "b1_vs_control_max_abs": 0.0006271249148994684,
+    "b1_equal_o0": false
+  },
+  "geometry": {
+    "tensors": 6,
+    "b1_vs_o0_max_abs": 0.0,
+    "b1_vs_control_max_abs": 0.0,
+    "b1_equal_o0": true
+  }
+}

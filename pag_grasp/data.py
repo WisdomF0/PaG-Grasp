@@ -68,3 +68,22 @@ class GraspDataset(Dataset):
         assert mask.shape == (image.height, image.width)
         return {**row, 'image': image, 'mask': mask, 'grasp': gt,
                 'original_hw': (image.height, image.width)}
+
+
+class GraspLabelDataset(Dataset):
+    """Evaluation labels with the same filtering as GraspDataset, without ZIP masks."""
+    def __init__(self,root,manifest,split):
+        self.root=Path(root)
+        self.rows=[r for r in map(json.loads,Path(manifest).read_text().splitlines()) if r['split']==split]
+
+    def __len__(self):return len(self.rows)
+
+    def __getitem__(self,index):
+        row=self.rows[index]
+        with Image.open(self.root/'grasp-anything/image'/(row['scene_id']+'.jpg')) as image:
+            width,height=image.size
+        gt=torch.load(self.root/'grasp-anything-pp/grasp_label_positive'/(row['key']+'.pt'),
+                      map_location='cpu',weights_only=True).float().reshape(-1,6)
+        valid=(torch.isfinite(gt).all(1)&(gt[:,3]>=20)&(gt[:,4]>=5)
+               &(gt[:,1]>=0)&(gt[:,1]<width)&(gt[:,2]>=0)&(gt[:,2]<height))
+        return {**row,'grasp':gt[valid],'original_hw':(height,width)}

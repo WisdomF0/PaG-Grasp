@@ -1,0 +1,24 @@
+{
+  "O0": {
+    "prompts": 1635,
+    "scenes": 300,
+    "full_success_25": 0.5504587155963303,
+    "pairs": 1430,
+    "pair_scenes": 125,
+    "pair_outcomes": {
+      "01": 363,
+      "00": 346,
+      "11": 380,
+      "10": 341
+    },
+    "pair_p_a": 0.5041958041958042,
+    "pair_p_b": 0.5195804195804196,
+    "pair_p_ab": 0.26573426573426573,
+    "pair_independence_reference": 0.261970267494743,
+    "pair_delta_independence": 0.0037639982395227256,
+    "pair_prediction_centers_within_10px": 0.23216783216783216,
+    "pair_mask_iou_median": 0.0,
+    "pair_mask_iou_max": 0.06402521386762719,
+    "pair_gt_iou_max": 0.09189989328958911
+  }
+}

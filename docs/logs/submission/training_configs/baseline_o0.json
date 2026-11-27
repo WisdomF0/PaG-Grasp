@@ -1,0 +1,14 @@
+{
+  "root": "/home/fyh/data",
+  "manifest": "runs/manifest_1000.jsonl",
+  "features": "runs/features_1000",
+  "output": "runs/baseline_1000_nomask",
+  "epochs": 5,
+  "lr": 0.0003,
+  "batch_size": 8,
+  "seed": 42,
+  "max_samples": 0,
+  "amp": false,
+  "mask_weight": 0.0,
+  "device": "cuda"
+}

@@ -1,0 +1,147 @@
+{
+  "manifest_sha256": "f3593b1da76212e8cbf284bd57b0dc10bae594c13b6c6a17c5a2c9ba95384d70",
+  "baseline": {
+    "family": "score_map",
+    "name": "baseline",
+    "single_success_25": 0.5504587155963303,
+    "pair_success_25": 0.26573426573426573
+  },
+  "minimum_pair_success_25": 0.28573426573426575,
+  "eligible_before_bootstrap": [],
+  "candidates": [
+    {
+      "family": "score_map",
+      "name": "baseline",
+      "single_success_25": 0.5504587155963303,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.1_r1.05",
+      "single_success_25": 0.5174311926605505,
+      "pair_success_25": 0.17622377622377622
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.1_r1.2",
+      "single_success_25": 0.5192660550458715,
+      "pair_success_25": 0.1839160839160839
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.1_r1.5",
+      "single_success_25": 0.5284403669724771,
+      "pair_success_25": 0.2076923076923077
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.1_r2",
+      "single_success_25": 0.5461773700305811,
+      "pair_success_25": 0.24055944055944056
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.25_r1.05",
+      "single_success_25": 0.545565749235474,
+      "pair_success_25": 0.24825174825174826
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.25_r1.2",
+      "single_success_25": 0.5443425076452599,
+      "pair_success_25": 0.25104895104895103
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.25_r1.5",
+      "single_success_25": 0.5431192660550459,
+      "pair_success_25": 0.25104895104895103
+    },
+    {
+      "family": "score_map",
+      "name": "fallback_a0.25_r2",
+      "single_success_25": 0.5467889908256881,
+      "pair_success_25": 0.2573426573426573
+    },
+    {
+      "family": "score_map",
+      "name": "orient_k3_p1",
+      "single_success_25": 0.5504587155963303,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "score_map",
+      "name": "orient_k3_p2",
+      "single_success_25": 0.5498470948012233,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "score_map",
+      "name": "orient_k5_p1",
+      "single_success_25": 0.5504587155963303,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "score_map",
+      "name": "orient_k5_p2",
+      "single_success_25": 0.5486238532110091,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "score_map",
+      "name": "quality_pool_k5",
+      "single_success_25": 0.5504587155963303,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "score_map",
+      "name": "quality_pool_k9",
+      "single_success_25": 0.5498470948012233,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "florence_boxes",
+      "name": "first_box",
+      "single_success_25": 0.5504587155963303,
+      "pair_success_25": 0.26573426573426573
+    },
+    {
+      "family": "florence_boxes",
+      "name": "last_box",
+      "single_success_25": 0.5247706422018349,
+      "pair_success_25": 0.2216783216783217
+    },
+    {
+      "family": "florence_boxes",
+      "name": "last_label_union",
+      "single_success_25": 0.5247706422018349,
+      "pair_success_25": 0.21608391608391608
+    },
+    {
+      "family": "florence_boxes",
+      "name": "first_plus_last_box_0.5",
+      "single_success_25": 0.5535168195718655,
+      "pair_success_25": 0.25804195804195806
+    },
+    {
+      "family": "florence_boxes",
+      "name": "first_plus_last_box_1",
+      "single_success_25": 0.5510703363914373,
+      "pair_success_25": 0.23286713286713287
+    },
+    {
+      "family": "florence_boxes",
+      "name": "first_plus_last_label_0.5",
+      "single_success_25": 0.5522935779816514,
+      "pair_success_25": 0.25244755244755246
+    },
+    {
+      "family": "florence_boxes",
+      "name": "first_plus_last_label_1",
+      "single_success_25": 0.5510703363914373,
+      "pair_success_25": 0.23146853146853147
+    }
+  ],
+  "selected": "protected_original_dense",
+  "new_final_test_evaluated": false
+}

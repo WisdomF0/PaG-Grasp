@@ -1,0 +1,42 @@
+{
+  "weight": 0.1,
+  "batches": [
+    {
+      "batch": 0,
+      "grasp_gradient_norm": 7.392570495605469,
+      "depth_gradient_norm": 0.3331023156642914,
+      "weighted_depth_over_grasp": 0.004505906516039379,
+      "cosine": -0.007898909971117973
+    },
+    {
+      "batch": 1,
+      "grasp_gradient_norm": 4.990879058837891,
+      "depth_gradient_norm": 0.12154919654130936,
+      "weighted_depth_over_grasp": 0.002435426607384305,
+      "cosine": -0.041642338037490845
+    },
+    {
+      "batch": 2,
+      "grasp_gradient_norm": 5.100101947784424,
+      "depth_gradient_norm": 0.11437167227268219,
+      "weighted_depth_over_grasp": 0.002242536981488523,
+      "cosine": -0.04208746552467346
+    },
+    {
+      "batch": 3,
+      "grasp_gradient_norm": 2.901625156402588,
+      "depth_gradient_norm": 0.07811693847179413,
+      "weighted_depth_over_grasp": 0.0026921788398279155,
+      "cosine": -0.024968620389699936
+    },
+    {
+      "batch": 4,
+      "grasp_gradient_norm": 9.130753517150879,
+      "depth_gradient_norm": 0.14289556443691254,
+      "weighted_depth_over_grasp": 0.0015649920257786245,
+      "cosine": 0.09445473551750183
+    }
+  ],
+  "mean_weighted_depth_over_grasp": 0.0026882081941037497,
+  "mean_cosine": -0.004428519681096077
+}

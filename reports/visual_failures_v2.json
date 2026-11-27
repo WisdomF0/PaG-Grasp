@@ -1,0 +1,12 @@
+{
+  "pairs": 100,
+  "scenes": 41,
+  "prompts": 200,
+  "categories": {
+    "peak_or_decode": 47,
+    "florence_box_miss": 40,
+    "success": 100,
+    "geometry_at_gt": 5,
+    "cross_prompt_score_rank": 8
+  }
+}

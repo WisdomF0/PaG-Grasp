@@ -1,0 +1,53 @@
+{
+  "control": {
+    "adapter.": {
+      "tensors": 10,
+      "max_abs_diff": 0.0,
+      "all_equal": true
+    },
+    "part.": {
+      "tensors": 10,
+      "max_abs_diff": 0.004464113153517246,
+      "all_equal": false
+    },
+    "geometry.": {
+      "tensors": 6,
+      "max_abs_diff": 0.0,
+      "all_equal": true
+    }
+  },
+  "a1": {
+    "adapter.": {
+      "tensors": 10,
+      "max_abs_diff": 0.0,
+      "all_equal": true
+    },
+    "part.": {
+      "tensors": 10,
+      "max_abs_diff": 0.004469681531190872,
+      "all_equal": false
+    },
+    "geometry.": {
+      "tensors": 6,
+      "max_abs_diff": 0.0,
+      "all_equal": true
+    }
+  },
+  "a2": {
+    "adapter.": {
+      "tensors": 10,
+      "max_abs_diff": 0.0,
+      "all_equal": true
+    },
+    "part.": {
+      "tensors": 10,
+      "max_abs_diff": 0.007305316627025604,
+      "all_equal": false
+    },
+    "geometry.": {
+      "tensors": 6,
+      "max_abs_diff": 0.0,
+      "all_equal": true
+    }
+  }
+}

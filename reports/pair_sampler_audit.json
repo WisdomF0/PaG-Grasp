@@ -1,0 +1,20 @@
+{
+  "train": {
+    "pairs": 3432,
+    "scenes": 314,
+    "unique_prompts": 2040,
+    "max_mask_iou": 0.09303012404016539,
+    "max_cross_gt_iou": 0.09994535168444629,
+    "minimum_cross_gt_center_distance_px": 39.65403747558594,
+    "different_object_ids": true
+  },
+  "validation": {
+    "pairs": 392,
+    "scenes": 41,
+    "unique_prompts": 245,
+    "max_mask_iou": 0.044460704140483774,
+    "max_cross_gt_iou": 0.08036048629045874,
+    "minimum_cross_gt_center_distance_px": 45.13167953491211,
+    "different_object_ids": true
+  }
+}

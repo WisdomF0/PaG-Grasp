@@ -1,0 +1,14 @@
+{
+  "status": "exploratory amendment after initial frozen v3 candidate scan failed",
+  "observation": "Cached Florence phrase-grounding answers frequently contain multiple labeled boxes; existing feature cache retained only bboxes[0]. In inspected examples, a later label corresponds to the prompt's requested part.",
+  "validation_manifest": "runs/pair_v3_validation_manifest.jsonl",
+  "validation_manifest_sha256": "f3593b1da76212e8cbf284bd57b0dc10bae594c13b6c6a17c5a2c9ba95384d70",
+  "candidate_rules": [
+    "first box (current baseline)",
+    "last returned box",
+    "maximum of soft priors for all boxes with the last returned label"
+  ],
+  "constraints": "Do not change Florence/DINO weights, semantic/geometry head, alpha, legal-rectangle decoder or GT metric. Only the box prior can change. Select on validation only; confirm any retained rule once on a new scene-disjoint test split.",
+  "selection": "Single Success@25 at least baseline, strict pair Success@25 at least +2 percentage points, scene-cluster bootstrap lower bound above zero.",
+  "previous_final_test_used_to_choose_rule": false
+}

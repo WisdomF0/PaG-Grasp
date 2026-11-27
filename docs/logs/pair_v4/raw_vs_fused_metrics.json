@@ -1,0 +1,44 @@
+{
+  "strata": {
+    "all": {
+      "pairs": 1430,
+      "scenes": 125,
+      "raw_both_rank": 0.08391608391608392,
+      "fused_both_rank": 0.6552447552447552,
+      "both_success": 0.26573426573426573,
+      "both_geometry_iou25": 0.9433566433566434,
+      "both_geometry_full_success": 0.8979020979020979
+    },
+    "both_boxes_hit": {
+      "pairs": 763,
+      "scenes": 81,
+      "raw_both_rank": 0.08519003931847968,
+      "fused_both_rank": 0.9331585845347313,
+      "both_success": 0.48099606815203144,
+      "both_geometry_iou25": 0.9711664482306684,
+      "both_geometry_full_success": 0.9043250327653998
+    },
+    "some_box_miss": {
+      "pairs": 667,
+      "scenes": 74,
+      "raw_both_rank": 0.08245877061469266,
+      "fused_both_rank": 0.3373313343328336,
+      "both_success": 0.019490254872563718,
+      "both_geometry_iou25": 0.9115442278860569,
+      "both_geometry_full_success": 0.8905547226386806
+    }
+  },
+  "first_box_selected_gt_both_hit": 0.5335664335664335,
+  "prediction_centers_within_10px": 0.23216783216783216,
+  "pair_outcomes": {
+    "00": 346,
+    "01": 363,
+    "10": 341,
+    "11": 380
+  },
+  "invalid_pair_point_count": 0,
+  "raw_margin_sign_counts": {
+    "both_positive": 120,
+    "both_negative": 40
+  }
+}

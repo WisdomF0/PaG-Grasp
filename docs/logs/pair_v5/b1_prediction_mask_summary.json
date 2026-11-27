@@ -1,0 +1,35 @@
+{
+  "all": {
+    "pairs": 1430,
+    "prompt_occurrences": 2860,
+    "center_class_counts": {
+      "neither": 892,
+      "own": 1637,
+      "other_target": 331
+    },
+    "both_pred_centers_in_own_masks": 513,
+    "both_success": 382
+  },
+  "both_boxes_hit": {
+    "pairs": 763,
+    "prompt_occurrences": 1526,
+    "center_class_counts": {
+      "neither": 277,
+      "own": 1173,
+      "other_target": 76
+    },
+    "both_pred_centers_in_own_masks": 462,
+    "both_success": 373
+  },
+  "some_box_miss": {
+    "pairs": 667,
+    "prompt_occurrences": 1334,
+    "center_class_counts": {
+      "neither": 615,
+      "own": 464,
+      "other_target": 255
+    },
+    "both_pred_centers_in_own_masks": 51,
+    "both_success": 9
+  }
+}

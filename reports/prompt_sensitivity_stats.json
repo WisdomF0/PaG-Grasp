@@ -1,0 +1,28 @@
+{
+  "pairs": 392,
+  "scenes": 41,
+  "z_exact_duplicates": 0,
+  "z_cos_median": 0.9209497570991516,
+  "z_cos_p10_p90": [
+    0.8626321852207184,
+    0.9723810076713562
+  ],
+  "z_norm_range": [
+    19.82240867614746,
+    25.199636459350586
+  ],
+  "old_center_shift_median_px": 146.64666936547368,
+  "old_center_shift_p10_p90_px": [
+    0.0,
+    259.04352706070364
+  ],
+  "old_both_success": 0.22448979591836735,
+  "old_z_distance_vs_center_shift_spearman": 0.4087512996115523,
+  "e1_center_shift_median_px": 65.70585402367183,
+  "e1_center_shift_p10_p90_px": [
+    3.261921465547655,
+    214.01023473380732
+  ],
+  "e1_both_success": 0.09948979591836735,
+  "e1_z_distance_vs_center_shift_spearman": 0.32768766318342796
+}

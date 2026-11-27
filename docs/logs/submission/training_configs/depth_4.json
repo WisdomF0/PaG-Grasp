@@ -1,0 +1,18 @@
+{
+  "root": "/home/fyh/data",
+  "manifest": "runs/manifest_1000.jsonl",
+  "features": "runs/features_1000",
+  "output": "runs/dense_long_o1_depth4",
+  "epochs": 12,
+  "lr": 0.0003,
+  "batch_size": 8,
+  "seed": 42,
+  "max_samples": 0,
+  "amp": false,
+  "mask_weight": 0.0,
+  "depth_cache": "runs/depth_1000",
+  "depth_weight": 4.0,
+  "save_each_epoch": true,
+  "disable_language": false,
+  "device": "cuda"
+}

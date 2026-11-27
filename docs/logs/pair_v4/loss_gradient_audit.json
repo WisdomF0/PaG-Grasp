@@ -1,0 +1,44 @@
+{
+  "checkpoint": "reports/backups/o0_best_original.pt",
+  "pair": {
+    "scene_id": "000e87d1e8f8cc46e86bbaf755b662c37fbdf78ef998cba8af96201e09befd8d",
+    "a": "000e87d1e8f8cc46e86bbaf755b662c37fbdf78ef998cba8af96201e09befd8d_0_2",
+    "b": "000e87d1e8f8cc46e86bbaf755b662c37fbdf78ef998cba8af96201e09befd8d_1_2",
+    "point_a": [
+      213.37831115722656,
+      210.7047119140625
+    ],
+    "point_b": [
+      64.78082275390625,
+      30.74745750427246
+    ],
+    "mask_iou": 0.0,
+    "min_center_distance": 233.379150390625,
+    "max_gt_iou": 0.0
+  },
+  "baseline_mask_weight": 0.0,
+  "baseline_swap_weight": 0.0,
+  "baseline_depth_weight": 0.0,
+  "baseline_grasp_loss": 10.406352996826172,
+  "optional_mask_term": 1.199544906616211,
+  "optional_existing_swap_loss": 1.6041131019592285,
+  "grad_norms": {
+    "baseline_grasp": {
+      "adapter": 173.09519958496094,
+      "part": 10.83525276184082,
+      "geometry": 55.63466262817383
+    },
+    "mask_if_enabled": {
+      "adapter": 1.2288172245025635,
+      "part": 1.4178529977798462,
+      "geometry": 0.0
+    },
+    "swap_if_enabled": {
+      "adapter": 1.4506222009658813,
+      "part": 1.3846491575241089,
+      "geometry": 0.0
+    }
+  },
+  "cached_patch_requires_grad": false,
+  "cached_florence_requires_grad": false
+}

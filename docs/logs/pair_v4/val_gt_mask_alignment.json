@@ -1,0 +1,11 @@
+{
+  "split": "val",
+  "pairs": 1430,
+  "pair_scenes": 125,
+  "unique_prompts": 820,
+  "first_center_in_mask_prompts": 707,
+  "any_center_in_mask_prompts": 777,
+  "both_first_centers_in_masks_pairs": 1062,
+  "both_any_centers_in_masks_pairs": 1290,
+  "all_gt_centers_in_mask_fraction": 0.8721477725461789
+}

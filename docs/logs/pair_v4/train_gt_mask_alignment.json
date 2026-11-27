@@ -1,0 +1,11 @@
+{
+  "split": "train",
+  "pairs": 3432,
+  "pair_scenes": 314,
+  "unique_prompts": 2040,
+  "first_center_in_mask_prompts": 1803,
+  "any_center_in_mask_prompts": 1960,
+  "both_first_centers_in_masks_pairs": 2704,
+  "both_any_centers_in_masks_pairs": 3181,
+  "all_gt_centers_in_mask_fraction": 0.8723747980613893
+}

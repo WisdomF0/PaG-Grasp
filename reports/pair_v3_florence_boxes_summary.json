@@ -1,0 +1,17 @@
+{
+  "prompts": 1635,
+  "first_box_mismatches": 0,
+  "box_count_distribution": {
+    "2": 608,
+    "7": 22,
+    "1": 583,
+    "3": 240,
+    "6": 23,
+    "4": 106,
+    "5": 44,
+    "8": 4,
+    "9": 4,
+    "10": 1
+  },
+  "multi_box_prompts": 1052
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "model": "O1w",
+    "epoch": 6,
+    "checkpoint": "runs/dense_long_o1_depth001/epoch_06.pt",
+    "prompts": 530,
+    "success_25": 0.469811320754717,
+    "success_50": 0.3150943396226415,
+    "mean_iou": 0.27803112012653947,
+    "pairs": 392,
+    "pair_success_25": 0.1913265306122449
+  }
+]

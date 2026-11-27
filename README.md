@@ -1,39 +1,92 @@
 # PaG-Grasp
 
-PaG-Grasp is a language-driven 2D rectangular grasp detector on Grasp-Anything++. Frozen Florence-2-large-ft supplies a prompt-conditioned vector and soft box prior; frozen DINOv2-S/14 supplies dense visual patches. A trainable semantic head and language-independent geometry head predict a grasp rectangle. The implementation, development diagnostics, held-out subset evaluation, and a two-page English paper draft are in this repository.
+**Language-driven planar grasp detection from an RGB image and a text instruction.**
 
-## Environment and data
+PaG-Grasp uses frozen Florence-2-large-ft for phrase grounding and a prompt vector, and frozen DINOv2-S/14 for image patches. A learned visual adapter feeds a prompt-conditioned semantic head and a language-independent geometry head. Their score maps select one legal rotated grasp rectangle `(x, y, width, height, angle)` in source-image coordinates. The selected inference model uses no depth image, grasp queries or deformable attention.
 
-Use the `soct` conda environment (`requirements-soct.txt`) and the Grasp-Anything / Grasp-Anything++ data under `/home/fyh/data`. All scripts accept `--root`. The dataset masks stay in ZIP files. Image size is normalized to a 448×448 canvas; labels are `[quality,x,y,w,h,theta_degrees]`. The model outputs radians. A CUDA GPU is recommended for Florence feature extraction.
+![PaG-Grasp architecture](paper_dense/pipeline.png)
 
-## Reproduce the development run
+## Results
 
-Run from this directory:
+On a **custom, scene-disjoint** Grasp-Anything++ test subset of 500 scenes and 2,754 prompts, the selected original Dense checkpoint obtains:
 
-```bash
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-PY=/home/fyh/miniconda3/envs/soct/bin/python
-$PY -m pag_grasp.manifest --scenes 1000 --output runs/manifest_1000.jsonl
-$PY -m pag_grasp.inspect --manifest runs/manifest_1000.jsonl --count 30 --output runs/inspect_1000
-$PY -m pag_grasp.features --manifest runs/manifest_1000.jsonl --output runs/features_1000 --device cuda
-$PY -m pag_grasp.train --manifest runs/manifest_1000.jsonl --features runs/features_1000 --output runs/baseline_1000_nomask --epochs 5 --batch-size 8 --mask-weight 0 --device cuda
-$PY -m pag_grasp.evaluate --manifest runs/manifest_1000.jsonl --features runs/features_1000 --checkpoint runs/baseline_1000_nomask/best.pt --split val --valid-rectangles --output runs/baseline_1000_nomask/val.jsonl --device cuda
-```
+| Metric | Result |
+|---|---:|
+| Single-prompt Success@25 | **55.81%** |
+| Strict same-image two-prompt Success@25 | **24.41%** on 2,298 overlapping pairs from 218 scenes |
 
-The scene-disjoint manifest is deterministic (`seed=42`). The `--mask-weight 0` setting is deliberate: an audit found that many purported part masks are identical across parts of one object. The legal-rectangle decoder uses validation-selected minimum width/height and requires the rotated rectangle to fit inside the image. The chosen checkpoint is the one with lowest validation loss.
+Success@25 requires rotated IoU above 0.25 and angle error below 30° modulo 180° against any valid current-prompt ground-truth grasp. The pair metric requires both prompts to pass. This is a project-specific synthetic subset, **not** the official benchmark or a real-robot success rate. The [two-page paper](paper_dense/main.pdf) reports the protocol, a matched training-only depth ablation, and limitations. Later attempts to improve pair success on a separate development validation split did not pass the prespecified gate; the original checkpoint remains selected ([pair v4](docs/logs/pair_v4/final_decision.md), [pair v5](docs/logs/pair_v5/final_decision.md)).
 
-For Stage 2 studies, `pag_grasp.pairs` creates conservative same-scene pairs; `pag_grasp.train_swap` supports `--swap-weight` and `--raw-score-weight`. Pair mining requires different object IDs and text, mask IoU<0.1, minimum center separation 28 pixels, and cross-prompt GT rectangle IoU<0.1. The Stage 2 variants were **not** retained: they did not preserve the main validation metric. `pag_grasp.diagnose_pairs` and `pag_grasp.visualize_pairs` isolate Florence box, raw semantic, fused score, and geometry errors. See [the diagnostic record](docs/experiments/pair_diagnosis_2026-11-24.md).
+## Setup
 
-## New held-out subset
-
-The method was fixed before creating `runs/final_test_manifest.jsonl`: 500 new scenes excluded from the 1,000-scene development manifest, 2,667 prompts. Reproduce it with:
+Python 3.10 and a CUDA GPU are recommended. The reported runs used an RTX 3090, PyTorch 2.5.1 and the pinned packages in [requirements.txt](requirements.txt). Install a CUDA-compatible PyTorch build for your system, then install the remaining packages:
 
 ```bash
-$PY -m pag_grasp.final_split --development-manifest runs/manifest_1000.jsonl --scenes 500 --output runs/final_test_manifest.jsonl
-$PY -m pag_grasp.features --manifest runs/final_test_manifest.jsonl --output runs/final_test_features --device cuda
-$PY -m pag_grasp.evaluate --manifest runs/final_test_manifest.jsonl --features runs/final_test_features --checkpoint runs/baseline_1000_nomask/best.pt --split test --valid-rectangles --output runs/final_baseline.jsonl --device cuda
+python -m pip install -r requirements.txt
 ```
 
-The selected model reached 55.8% single-prompt success and 29.6% conservative paired success. Success requires rotated IoU>0.25 and angle error<30° modulo 180°. A language-blind model trained from scratch reached 41.2% and 0.3%. Full ablations, denominators, limitations, and checkpoint paths are in [the final experiment record](docs/experiments/final_sealed_2026-11-24.md). These are results on a custom subset, not an official benchmark or comparison against external methods.
+Download **Grasp-Anything** and **Grasp-Anything++** from the [dataset project](https://airvlab.github.io/grasp-anything/docs/download/). Pass their common parent directory as `--root`. The code expects at least:
 
-Generated caches, checkpoints, predictions, and qualitative figures are under gitignored `runs/`. The official CVPR 2026 author-kit-based two-page draft is [paper/main.tex](paper/main.tex). Its author name and GitHub URL are placeholders until the author supplies them. Build with `cd paper && pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex`.
+```text
+<data-root>/grasp-anything/image/<scene-id>.jpg
+<data-root>/grasp-anything-pp/grasp_instructions/<prompt-key>.pkl
+<data-root>/grasp-anything-pp/grasp_label_positive/<prompt-key>.pt
+<data-root>/grasp-anything-pp/part_mask.zip
+```
+
+Download the pretrained `microsoft/Florence-2-large-ft` and `facebook/dinov2-small` models into the Hugging Face cache before extraction or live inference. The code loads them with `local_files_only=True`; their weights and the dataset are not stored in this repository. The selected trained Dense checkpoint **is** included at [reports/backups/o0_best_original.pt](reports/backups/o0_best_original.pt).
+
+## Inference
+
+```bash
+python -m pag_grasp.infer \
+  --checkpoint reports/backups/o0_best_original.pt \
+  --image /path/to/image.jpg \
+  --prompt 'Grasp the blue bottle by its neck.' \
+  --device cuda
+```
+
+The command prints `(x, y, width, height, theta_radians)`. `DensePredictor.predict(image_rgb, prompt)` provides the same interface from Python. The first Florence phrase box and score-fusion weight `alpha=0.5` are fixed in the selected model.
+
+## Reproduce the evaluation
+
+The [fixed split files](splits/README.md) contain the scene IDs, prompts and strict-pair metadata used in the paper. They do not contain images or cached backbone features. After downloading the datasets and model weights:
+
+```bash
+DATA_ROOT=/path/to/data
+python -m pag_grasp.features \
+  --root "$DATA_ROOT" \
+  --manifest splits/dense_depth_final_manifest.jsonl \
+  --output runs/dense_depth_final_features --device cuda
+
+python -m pag_grasp.evaluate \
+  --root "$DATA_ROOT" \
+  --manifest splits/dense_depth_final_manifest.jsonl \
+  --features runs/dense_depth_final_features \
+  --checkpoint reports/backups/o0_best_original.pt \
+  --split test --valid-rectangles \
+  --output docs/logs/submission/reproduced_final.jsonl --device cuda
+
+python -m reports.compare_dense \
+  --pairs splits/dense_depth_final_pairs.jsonl \
+  --prediction O0 docs/logs/submission/reproduced_final.jsonl \
+  --output docs/logs/submission/reproduced_comparison.json
+```
+
+For training, extract frozen features with `pag_grasp.features` on `splits/manifest_1000.jsonl`, then use `pag_grasp.train` with `--mask-weight 0`. The original selection was based on development-validation loss. [reports/final_summary.md](reports/final_summary.md) documents the full protocol and matched depth experiment; `docs/logs/` contains the later pair diagnostics. The exact paper numbers and split hashes are recorded in [paper_dense/numbers.tex](paper_dense/numbers.tex) and [split_sha256.txt](docs/logs/submission/split_sha256.txt).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `pag_grasp/` | Selected Dense model, data loading, cached features, training, inference and evaluation |
+| `reports/backups/o0_best_original.pt` | Selected inference checkpoint |
+| `splits/` | Fixed custom development, validation and test manifests and strict pairs |
+| `paper_dense/` | CVPR-template LaTeX source, architecture figure and two-page PDF |
+| `docs/logs/` | Experiment decisions and diagnostic records |
+| `tests/` | Geometry, prompt-conditioning, depth and paired-loss tests |
+| `d_pag_grasp/` | Historical query-based study, not the selected model |
+
+## Scope and citation
+
+The reported result uses one training seed, synthetic images and 2D rectangle labels. Overlapping pairs share scenes and are not independent observations. Florence-2 and DINOv2 remain frozen; the later depth and paired-training variants did not establish a reliable improvement over the selected model. Cite the [paper](paper_dense/main.pdf) and the original [Grasp-Anything++ work](https://airvlab.github.io/grasp-anything/docs/download/) when using this project.

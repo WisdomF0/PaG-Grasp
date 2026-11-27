@@ -1,0 +1,241 @@
+{
+  "train_manifest": "runs/manifest_1000.jsonl",
+  "train_manifest_sha256": "3ce6a8a22d36d5b9356d5908b84ec22cf616cbd0d9a8715080f89669d3a0506d",
+  "train_scenes": 816,
+  "train_prompts": 4430,
+  "pair_scenes": 314,
+  "pairs": 3432,
+  "unique_pair_prompts": 2040,
+  "pairs_per_scene_quantiles": [
+    1.0,
+    6.0,
+    9.0,
+    13.5,
+    18.0,
+    33.0
+  ],
+  "max_mask_iou": 0.09303012404016539,
+  "max_cross_gt_iou": 0.09994535168444629,
+  "min_cross_gt_center_distance_px": 39.65403747558594,
+  "overlap_with_excluded_scenes": 0,
+  "invalid_pairs": 0,
+  "scene_weighted_sampling": true,
+  "examples": [
+    {
+      "scene_id": "000e87d1e8f8cc46e86bbaf755b662c37fbdf78ef998cba8af96201e09befd8d",
+      "a": "000e87d1e8f8cc46e86bbaf755b662c37fbdf78ef998cba8af96201e09befd8d_0_2",
+      "b": "000e87d1e8f8cc46e86bbaf755b662c37fbdf78ef998cba8af96201e09befd8d_1_2",
+      "point_a": [
+        213.37831115722656,
+        210.7047119140625
+      ],
+      "point_b": [
+        64.78082275390625,
+        30.74745750427246
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 233.379150390625,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Grab apple on its seeds.",
+      "prompt_b": "Grasp banana at its peel."
+    },
+    {
+      "scene_id": "012ba7088da2b265fac46cc4fad9c3009f28c95f05c4558e21e6ae7b69365012",
+      "a": "012ba7088da2b265fac46cc4fad9c3009f28c95f05c4558e21e6ae7b69365012_0_0",
+      "b": "012ba7088da2b265fac46cc4fad9c3009f28c95f05c4558e21e6ae7b69365012_1_0",
+      "point_a": [
+        368.95391845703125,
+        111.15984344482422
+      ],
+      "point_b": [
+        387.48089599609375,
+        305.8820495605469
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 62.822288513183594,
+      "max_gt_iou": 0.06588393957243499,
+      "prompt_a": "Grip rubber on its elastic material.",
+      "prompt_b": "Fetch note by its paper."
+    },
+    {
+      "scene_id": "01897cc5664915aee467f4f193a03fa80e364d6dc8274a2e4b8bc3b6ac89ea25",
+      "a": "01897cc5664915aee467f4f193a03fa80e364d6dc8274a2e4b8bc3b6ac89ea25_0_0",
+      "b": "01897cc5664915aee467f4f193a03fa80e364d6dc8274a2e4b8bc3b6ac89ea25_1_0",
+      "point_a": [
+        374.18365478515625,
+        284.65252685546875
+      ],
+      "point_b": [
+        80.62110900878906,
+        165.96511840820312
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 272.4835510253906,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Grab banana on its skin.",
+      "prompt_b": "Take apple by its skin."
+    },
+    {
+      "scene_id": "02b87c5bc088331b232b589b9a0990bbe9c7084bb2754b8f9b048e3091df7771",
+      "a": "02b87c5bc088331b232b589b9a0990bbe9c7084bb2754b8f9b048e3091df7771_0_0",
+      "b": "02b87c5bc088331b232b589b9a0990bbe9c7084bb2754b8f9b048e3091df7771_1_3",
+      "point_a": [
+        86.35346984863281,
+        147.4485321044922
+      ],
+      "point_b": [
+        32.91187286376953,
+        30.98095703125
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 93.09935760498047,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Take hold of banana on its skin.",
+      "prompt_b": "Grasp apple at its stem."
+    },
+    {
+      "scene_id": "038664d3c17b9c80c7092dbdf62adcdeff3d49271c7df5587ff2336074a28522",
+      "a": "038664d3c17b9c80c7092dbdf62adcdeff3d49271c7df5587ff2336074a28522_0_0",
+      "b": "038664d3c17b9c80c7092dbdf62adcdeff3d49271c7df5587ff2336074a28522_1_0",
+      "point_a": [
+        207.45162963867188,
+        188.9384307861328
+      ],
+      "point_b": [
+        45.16889953613281,
+        44.55256271362305
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 164.5239715576172,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Fetch pencil by its wooden or plastic.",
+      "prompt_b": "Grip stapler on its office tool."
+    },
+    {
+      "scene_id": "04838e64a61678b5d7853d386f1212b96b08b4f629ea0510174c47d5b3a00768",
+      "a": "04838e64a61678b5d7853d386f1212b96b08b4f629ea0510174c47d5b3a00768_0_0",
+      "b": "04838e64a61678b5d7853d386f1212b96b08b4f629ea0510174c47d5b3a00768_1_2",
+      "point_a": [
+        110.99382019042969,
+        111.06063079833984
+      ],
+      "point_b": [
+        202.2545166015625,
+        234.08502197265625
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 72.55504608154297,
+      "max_gt_iou": 0.09557176046091312,
+      "prompt_a": "Grab hairbrush on its bristles.",
+      "prompt_b": "Pick up toothbrush by its handle."
+    },
+    {
+      "scene_id": "04f09ef06d92d1c9bcb16eb59525d7c1ee4f61b02365789340423ea9176712b7",
+      "a": "04f09ef06d92d1c9bcb16eb59525d7c1ee4f61b02365789340423ea9176712b7_0_0",
+      "b": "04f09ef06d92d1c9bcb16eb59525d7c1ee4f61b02365789340423ea9176712b7_1_0",
+      "point_a": [
+        275.3032531738281,
+        326.362548828125
+      ],
+      "point_b": [
+        44.13893508911133,
+        208.71768188476562
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 100.98291015625,
+      "max_gt_iou": 0.04991901522175681,
+      "prompt_a": "Fetch spoon by its utensil.",
+      "prompt_b": "Take hold of mug on its handle."
+    },
+    {
+      "scene_id": "05328644001c6922b7f5005891d0330056a8e371a9c71ebd35ec2d98149f3796",
+      "a": "05328644001c6922b7f5005891d0330056a8e371a9c71ebd35ec2d98149f3796_0_0",
+      "b": "05328644001c6922b7f5005891d0330056a8e371a9c71ebd35ec2d98149f3796_1_0",
+      "point_a": [
+        347.6000061035156,
+        235.4962921142578
+      ],
+      "point_b": [
+        273.85736083984375,
+        310.8701171875
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 75.14192962646484,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Lift stapler by its office tool.",
+      "prompt_b": "Grasp pencil at its wooden or plastic."
+    },
+    {
+      "scene_id": "06fbf4831001f36575eabfdeba547a06f810e294f1ea496f0d856bf8e9bf0b1e",
+      "a": "06fbf4831001f36575eabfdeba547a06f810e294f1ea496f0d856bf8e9bf0b1e_0_0",
+      "b": "06fbf4831001f36575eabfdeba547a06f810e294f1ea496f0d856bf8e9bf0b1e_1_0",
+      "point_a": [
+        103.86397552490234,
+        145.73826599121094
+      ],
+      "point_b": [
+        373.8694763183594,
+        310.9864196777344
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 268.3854675292969,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Pick up pen by its barrel.",
+      "prompt_b": "Lift note by its paper."
+    },
+    {
+      "scene_id": "072da0ed7097c54d88fcf6111dd1ea58db153363661a87bacd10255a4e8904bd",
+      "a": "072da0ed7097c54d88fcf6111dd1ea58db153363661a87bacd10255a4e8904bd_1_0",
+      "b": "072da0ed7097c54d88fcf6111dd1ea58db153363661a87bacd10255a4e8904bd_2_0",
+      "point_a": [
+        207.84002685546875,
+        215.63534545898438
+      ],
+      "point_b": [
+        141.0394287109375,
+        276.2045593261719
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 78.25180053710938,
+      "max_gt_iou": 0.06710111991392653,
+      "prompt_a": "Hold clothespin at its wooden or plastic.",
+      "prompt_b": "Grab rubber on its elastic material."
+    },
+    {
+      "scene_id": "073575e4eef42d95305c45f898f1b3767dfe7a5cc79eba2aa9a3fc62c24f0bd7",
+      "a": "073575e4eef42d95305c45f898f1b3767dfe7a5cc79eba2aa9a3fc62c24f0bd7_0_0",
+      "b": "073575e4eef42d95305c45f898f1b3767dfe7a5cc79eba2aa9a3fc62c24f0bd7_1_0",
+      "point_a": [
+        361.6929931640625,
+        179.82252502441406
+      ],
+      "point_b": [
+        115.04813385009766,
+        77.18993377685547
+      ],
+      "mask_iou": 0.039427577905577105,
+      "min_center_distance": 255.3531494140625,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Take apple by its skin.",
+      "prompt_b": "Hold banana at its skin."
+    },
+    {
+      "scene_id": "07d701aa8e14f5c6f2270625e256cc0977401bac8108b99208bdb7c838374079",
+      "a": "07d701aa8e14f5c6f2270625e256cc0977401bac8108b99208bdb7c838374079_0_0",
+      "b": "07d701aa8e14f5c6f2270625e256cc0977401bac8108b99208bdb7c838374079_1_0",
+      "point_a": [
+        381.6728515625,
+        284.2565002441406
+      ],
+      "point_b": [
+        326.6960754394531,
+        79.38618469238281
+      ],
+      "mask_iou": 0.0,
+      "min_center_distance": 196.5830535888672,
+      "max_gt_iou": 0.0,
+      "prompt_a": "Grasp apple at its skin.",
+      "prompt_b": "Grip ball on its round shape."
+    }
+  ]
+}

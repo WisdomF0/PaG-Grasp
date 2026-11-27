@@ -1,0 +1,29 @@
+{
+  "key": "005b503d1291563aeabd3fbcd2c71812fbaf5553989c1fe794b51269496d6e2a_0_0",
+  "prompt": "Lift pencil by its wooden or plastic.",
+  "live_prediction": [
+    245.375,
+    388.375,
+    133.27952575683594,
+    34.85137176513672,
+    0.051831115037202835
+  ],
+  "cached_prediction": [
+    245.37498474121094,
+    388.3749694824219,
+    133.2808380126953,
+    34.85186767578125,
+    0.051795121282339096
+  ],
+  "absolute_errors": [
+    1.52587890625e-05,
+    3.0517578125e-05,
+    0.001312255859375,
+    0.00049591064453125,
+    3.5993754863739014e-05
+  ],
+  "max_absolute_error": 0.001312255859375,
+  "tolerance_px_or_rad": 0.01,
+  "pass": true,
+  "note": "Cached evaluation uses half-precision saved backbone features; live inference computes features directly. Top-1 center is the same within 3.1e-5 source pixels."
+}

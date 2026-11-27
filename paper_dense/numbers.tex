@@ -1,0 +1,21 @@
+% Results fixed after validation-only checkpoint selection and fresh test evaluation.
+\newcommand{\TestScenes}{500}
+\newcommand{\TestPrompts}{2,754}
+\newcommand{\TestPairs}{2,298}
+\newcommand{\PairScenes}{218}
+\newcommand{\EpochBudget}{12}
+\newcommand{\BaseVal}{46.98}
+\newcommand{\BaseSuccess}{55.81}
+\newcommand{\BasePair}{24.41}
+\newcommand{\LongVal}{47.55}
+\newcommand{\LongSuccess}{55.48}
+\newcommand{\LongPair}{24.54}
+\newcommand{\WeakVal}{46.98}
+\newcommand{\WeakSuccess}{54.39}
+\newcommand{\WeakPair}{22.98}
+\newcommand{\StrongVal}{46.98}
+\newcommand{\StrongSuccess}{56.03}
+\newcommand{\StrongPair}{24.11}
+\newcommand{\DepthFinding}{The strongest depth run gains only 0.22 percentage points in test success over the protected baseline, with a scene-bootstrap 95\% interval of $[-1.53,2.04]$ points; pair success drops by 0.30 points.}
+\newcommand{\ResultInterpretation}{The 4.0-weight depth run also gains 0.54 points over its matched no-depth control, with a 95\% interval of $[-1.65,2.82]$ points. Neither comparison establishes a reliable grasp-success gain.}
+\newcommand{\ConclusionFinding}{Validation does not justify replacing the protected dense checkpoint with depth supervision; the fresh test confirms only a small, uncertain single-prompt difference and no pair improvement.}

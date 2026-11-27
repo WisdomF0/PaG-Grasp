@@ -1,0 +1,43 @@
+{
+  "checkpoint": "runs/dense_long_o1_depth4/epoch_00.pt",
+  "weight": 4.0,
+  "batches": [
+    {
+      "batch": 0,
+      "grasp_gradient_norm": 58.74911117553711,
+      "depth_gradient_norm": 0.15051844716072083,
+      "weighted_depth_over_grasp": 0.010248219532103907,
+      "cosine": -0.05419699102640152
+    },
+    {
+      "batch": 1,
+      "grasp_gradient_norm": 56.95497131347656,
+      "depth_gradient_norm": 0.17760927975177765,
+      "weighted_depth_over_grasp": 0.012473663011730961,
+      "cosine": -0.01957010105252266
+    },
+    {
+      "batch": 2,
+      "grasp_gradient_norm": 74.86368560791016,
+      "depth_gradient_norm": 0.2128399759531021,
+      "weighted_depth_over_grasp": 0.011372134525560322,
+      "cosine": -0.050762537866830826
+    },
+    {
+      "batch": 3,
+      "grasp_gradient_norm": 72.89059448242188,
+      "depth_gradient_norm": 0.15543417632579803,
+      "weighted_depth_over_grasp": 0.008529724715760531,
+      "cosine": -0.055762290954589844
+    },
+    {
+      "batch": 4,
+      "grasp_gradient_norm": 73.89956665039062,
+      "depth_gradient_norm": 0.16015487909317017,
+      "weighted_depth_over_grasp": 0.008668785832038358,
+      "cosine": 0.03423011302947998
+    }
+  ],
+  "mean_weighted_ratio": 0.010258505523438816,
+  "mean_cosine": -0.029212361574172972
+}

@@ -1,0 +1,22 @@
+{
+  "manifest": "runs/pair_v3_validation_manifest.jsonl",
+  "manifest_sha256": "f3593b1da76212e8cbf284bd57b0dc10bae594c13b6c6a17c5a2c9ba95384d70",
+  "scene_count": 300,
+  "prompt_count": 1635,
+  "pair_file": "runs/pair_v3_validation_pairs.jsonl",
+  "pair_count": 1430,
+  "pair_scene_count": 125,
+  "excludes": [
+    "runs/manifest_1000.jsonl",
+    "runs/final_test_manifest.jsonl",
+    "runs/dpag_final_manifest.jsonl",
+    "runs/dense_depth_final_manifest.jsonl"
+  ],
+  "selection": "Use this validation split only. Keep a candidate only if its full single-prompt Success@25 is at least the protected Dense baseline and strict pair Success@25 improves by at least 2 percentage points with a positive 95% scene-cluster bootstrap lower bound. Otherwise retain the protected checkpoint. A retained candidate must be tested on an additional fresh scene-disjoint split only after the method is frozen.",
+  "candidate_families": [
+    "Confidence-gated Florence prior fallback using pre-ROI semantic score outside versus inside the supplied box",
+    "Geometry-orientation-coherence reranking of the existing Dense score map"
+  ],
+  "baseline_checkpoint": "reports/backups/o0_best_original.pt",
+  "test_used_for_selection": false
+}

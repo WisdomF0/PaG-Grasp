@@ -101,16 +101,17 @@ class PaGGraspHeads(nn.Module):
         self.geometry = GeometryHead(channels)
 
     def forward(self, dino_patch_grid: Tensor, vlm_context: Tensor, box_xyxy: Tensor,
-                florence_input_hw=(448, 448)) -> dict[str, Tensor]:
+                florence_input_hw=(448, 448), return_features=False) -> dict[str, Tensor]:
         feat = self.adapter(dino_patch_grid)
         roi = soft_roi(box_xyxy, input_hw=florence_input_hw,
                        output_hw=feat.shape[-2:])
         raw_logits, part_prob = self.part(feat, vlm_context, roi)
         quality, sin2, cos2, wh = self.geometry(feat)
         score = quality * part_prob
-        return {'raw_part_logits': raw_logits, 'part_prob': part_prob,
+        output = {'raw_part_logits': raw_logits, 'part_prob': part_prob,
                 'grasp_quality': quality, 'sin2': sin2, 'cos2': cos2,
                 'wh': wh, 'target_score': score, 'roi_prior': roi}
+        return (output, feat) if return_features else output
 
 
 def decode_top1(pred: dict[str, Tensor], original_hw=(448,448), min_wh=None) -> Tensor:
@@ -120,7 +121,10 @@ def decode_top1(pred: dict[str, Tensor], original_hw=(448,448), min_wh=None) -> 
     if min_wh is not None:
         min_w, min_h = min_wh
         ww, hh = pred['wh'][:,0:1], pred['wh'][:,1:2]
-        ss, cc = pred['sin2'].abs(), pred['cos2'].abs()
+        # Geometry head stores sin(2*theta), cos(2*theta).  The bounding
+        # extents of a rotated rectangle require sin(theta), cos(theta).
+        theta_map = .5*torch.atan2(pred['sin2'], pred['cos2'])
+        ss, cc = theta_map.sin().abs(), theta_map.cos().abs()
         extent_x = (ww*cc + hh*ss)/2
         extent_y = (ww*ss + hh*cc)/2
         gx = (torch.arange(w,device=scores.device,dtype=ww.dtype)+.5)[None,None,None,:]

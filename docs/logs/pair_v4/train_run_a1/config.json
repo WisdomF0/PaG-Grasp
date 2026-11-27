@@ -1,0 +1,37 @@
+{
+  "root": "/home/fyh/data",
+  "manifest": "runs/manifest_1000.jsonl",
+  "features": "runs/features_1000",
+  "pairs": "runs/pairs_train_strict_1000.jsonl",
+  "checkpoint": "reports/backups/o0_best_original.pt",
+  "output": "docs/logs/pair_v4/train_run_a1",
+  "steps": 4400,
+  "save_every": 1100,
+  "log_every": 100,
+  "lr": 1e-05,
+  "seed": 42,
+  "pair_ratio": 0.25,
+  "pair_weight": 0.1,
+  "margin": 0.2,
+  "device": "cuda",
+  "git_commit": "2ca49a9fed44ae4812a5791b7a03b80e7ac0bf2b",
+  "train_manifest_sha256": "3ce6a8a22d36d5b9356d5908b84ec22cf616cbd0d9a8715080f89669d3a0506d",
+  "pair_file_sha256": "361aca8bbfbc38cf0f438ee1b5f9985606016c21467939b23a988d2206e29596",
+  "source_checkpoint_sha256": "3fc157343bbde3e69afc8faa901ece0a12120466199b6bdce276ac1dfa2437f7",
+  "trainable_modules": [
+    "part.film",
+    "part.net"
+  ],
+  "frozen_modules": [
+    "Florence-2",
+    "DINOv2",
+    "adapter",
+    "geometry"
+  ],
+  "train_prompts": 4430,
+  "pair_scenes": 314,
+  "valid_pairs": 3432,
+  "depth_weight": 0.0,
+  "mask_weight": 0.0,
+  "batch_size": 2
+}

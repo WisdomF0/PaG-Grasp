@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 import torch
 from shapely.geometry import Polygon
-from pag_grasp.data import GraspDataset
+from pag_grasp.data import GraspLabelDataset
 from pag_grasp.model import PaGGraspHeads, decode_top1
 
 
@@ -25,7 +25,7 @@ def rotated_iou(a,b):
 
 def evaluate(args):
     device=torch.device(args.device)
-    ds=GraspDataset(args.root,args.manifest,args.split)
+    ds=GraspLabelDataset(args.root,args.manifest,args.split)
     ck=torch.load(args.checkpoint,map_location='cpu',weights_only=True)
     model=PaGGraspHeads(ck['z_dim']).to(device).eval();model.load_state_dict(ck['model'])
     cache=Path(args.features);records=[]

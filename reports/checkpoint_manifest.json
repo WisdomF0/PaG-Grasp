@@ -1,0 +1,106 @@
+{
+  "repository_head_at_audit": "2ca49a9fed44ae4812a5791b7a03b80e7ac0bf2b",
+  "working_tree_dirty": true,
+  "gpu": "NVIDIA GeForce RTX 3090 24GB",
+  "manifest": "runs/manifest_1000.jsonl",
+  "heldout_manifest": "runs/dpag_final_manifest.jsonl",
+  "models": {
+    "O0": {
+      "checkpoint": "reports/backups/o0_best_original.pt",
+      "sha256": "3fc157343bbde3e69afc8faa901ece0a12120466199b6bdce276ac1dfa2437f7",
+      "config_path": "runs/baseline_1000_nomask/config.json",
+      "config": {
+        "root": "/home/fyh/data",
+        "manifest": "runs/manifest_1000.jsonl",
+        "features": "runs/features_1000",
+        "output": "runs/baseline_1000_nomask",
+        "epochs": 5,
+        "lr": 0.0003,
+        "batch_size": 8,
+        "seed": 42,
+        "max_samples": 0,
+        "amp": false,
+        "mask_weight": 0.0,
+        "device": "cuda"
+      },
+      "selected_epoch": 2,
+      "selected_step": null,
+      "inference_has_depth_head": false
+    },
+    "E0": {
+      "checkpoint": "runs/dpag_e0/best.pt",
+      "sha256": "4a8f1ca4adbebe00ca4372ca88f81fb406d620f76f0d20e09a27b403abc5711c",
+      "config_path": "runs/dpag_e0/config.json",
+      "config": {
+        "root": "/home/fyh/data",
+        "manifest": "runs/manifest_1000.jsonl",
+        "features": "runs/features_1000",
+        "depth": null,
+        "output": "runs/dpag_e0",
+        "dynamic": false,
+        "depth_weight": 0.0,
+        "steps": 2000,
+        "val_every": 500,
+        "log_every": 200,
+        "batch_size": 8,
+        "lr": 0.0003,
+        "seed": 42,
+        "amp": false,
+        "device": "cuda"
+      },
+      "selected_epoch": null,
+      "selected_step": 2000,
+      "inference_has_depth_head": false
+    },
+    "E1": {
+      "checkpoint": "runs/dpag_e1/best.pt",
+      "sha256": "319ab8c05186eb5fd6885eb396fdbfda77f8b1feb791093324d4f308722058e5",
+      "config_path": "runs/dpag_e1/config.json",
+      "config": {
+        "root": "/home/fyh/data",
+        "manifest": "runs/manifest_1000.jsonl",
+        "features": "runs/features_1000",
+        "depth": null,
+        "output": "runs/dpag_e1",
+        "dynamic": true,
+        "depth_weight": 0.0,
+        "steps": 2000,
+        "val_every": 500,
+        "log_every": 200,
+        "batch_size": 8,
+        "lr": 0.0003,
+        "seed": 42,
+        "amp": false,
+        "device": "cuda"
+      },
+      "selected_epoch": null,
+      "selected_step": 2000,
+      "inference_has_depth_head": false
+    },
+    "E2": {
+      "checkpoint": "runs/dpag_e2/best.pt",
+      "sha256": "fad0970b21fd1d5d93a877f1208d4b28d45957922be89ee2b4481fa73f9b72a3",
+      "config_path": "runs/dpag_e2/config.json",
+      "config": {
+        "root": "/home/fyh/data",
+        "manifest": "runs/manifest_1000.jsonl",
+        "features": "runs/features_1000",
+        "depth": "runs/depth_1000",
+        "output": "runs/dpag_e2",
+        "dynamic": true,
+        "depth_weight": 0.1,
+        "steps": 2000,
+        "val_every": 500,
+        "log_every": 200,
+        "batch_size": 8,
+        "lr": 0.0003,
+        "seed": 42,
+        "amp": false,
+        "device": "cuda"
+      },
+      "selected_epoch": null,
+      "selected_step": 1500,
+      "inference_has_depth_head": false
+    }
+  }
+}

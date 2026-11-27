@@ -1,0 +1,7 @@
+# Protected Dense reproduction
+
+The original checkpoint `reports/backups/o0_best_original.pt` is byte identical to `runs/baseline_1000_nomask/best.pt` (SHA-256 `3fc157343bbde3e69afc8faa901ece0a12120466199b6bdce276ac1dfa2437f7`). The training configuration used AdamW, learning rate 3e-4, seed 42, batch 8, no AMP, five scheduled epochs, and zero mask loss. It was selected at epoch 2 by validation loss. The original multi-center heatmap and geometry regression are retained.
+
+The earlier 500-scene / 2,686-prompt held-out result reported 53.83% Success@25 and 28.36% strict pair success with the historical decoder. A rotated legality check used `sin(2θ)` and `cos(2θ)` where single-angle extents are required. After fixing only that check, the same weights and samples yielded 53.91% and 28.80%. Original prediction files and checkpoint remain intact. See `reports/evaluation_audit.md`, `reports/metrics_summary_corrected.json`, and `reports/metrics_recomputed.csv` for the detailed common-label audit.
+
+For this no-Deformable study, the protected checkpoint was evaluated again on a newly drawn, scene-disjoint 500-scene / 2,754-prompt test subset, obtaining 55.81% Success@25 and 24.41% strict pair success. This is a different subset: its scores must not be presented as a numerical change caused by training or decoder differences. All final four models use the same 2,754 prompts, 2,298 conservative pairs and corrected decoder. `reports/dense_depth_metrics_recomputed.csv` independently re-reads the labels and checks the saved success and IoU values.
