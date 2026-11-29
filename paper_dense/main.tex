@@ -17,7 +17,7 @@ Language-driven grasp detection must ground an instruction and predict a feasibl
 \section{Introduction}
 Language-driven grasp detection must find the region named by an instruction and predict a feasible rotated rectangle there. Grasp-Anything++ supplies synthetic RGB images, instructions, and grasp labels~\cite{vuong2024lgd}. A valid angle on the wrong object fails, as does a poorly oriented rectangle on the right object. These distinct errors motivate separate semantic and geometric predictions.
 
-PaG-Grasp uses frozen Florence-2~\cite{xiao2024florence} to condition a dense semantic head and frozen DINOv2-S/14~\cite{oquab2024dinov2} to support a shared visual adapter and geometry head. The product of the two maps selects a grasp. We also test whether an offline Depth Anything V2~\cite{yang2024depthanythingv2} target improves the adapter without adding an inference input.
+PaG-Grasp uses frozen Florence-2~\cite{xiao2024florence} to condition a semantic head and frozen DINOv2-S/14~\cite{oquab2024dinov2} to support a visual adapter and geometry head. The two score maps select a grasp. RGB appearance alone can leave surface shape and occlusion order ambiguous, so relative depth may help place the gripper. Our longer-term aim is to expose estimated depth to the vision-language model, either as an additional input or through a jointly trained depth head. Within this short project, we test a narrower step: supervise the adapter on frozen DINOv2 features with offline Depth Anything V2~\cite{yang2024depthanythingv2} targets.
 
 \section{Related Work}
 Grasp-Anything++ frames language-driven grasping as joint instruction grounding and rectangle prediction~\cite{vuong2024lgd}. Florence-2 provides phrase grounding, while DINOv2 provides visual patch features~\cite{xiao2024florence,oquab2024dinov2}. Our method uses these frozen representations in separate dense semantic and geometry heads. Depth Anything V2 supplies only a training target in the auxiliary experiment~\cite{yang2024depthanythingv2}.
@@ -42,7 +42,7 @@ Training uses a multi-center heatmap focal loss and positive-center geometry reg
 &\qquad+0.1\mathcal L_{\rm grad}(\hat D,D^T)\bigr].
 \end{aligned}
 \end{equation}
-Only the adapter receives both grasp and depth gradients. The teacher and depth head are absent from inference.
+Only the adapter receives both grasp and depth gradients; DINOv2 and Florence-2 remain frozen. The teacher and depth head are absent from inference. This ablation does not test depth-conditioned vision-language grounding.
 
 \section{Experiments}
 \textbf{Protocol.} Development contains 4,430 training prompts in 816 scenes and 530 validation prompts in 99 scenes. A fresh \TestScenes-scene test subset has \TestPrompts\ prompts and excludes development and two earlier test subsets. This is a custom split, not the official benchmark. Success@25 requires rotated IoU $>0.25$ with any valid current-prompt GT and orientation error $<30^\circ$ modulo $180^\circ$. Conservative pair success requires both prompts to pass. The test contains \TestPairs\ overlapping pairs from \PairScenes\ scenes; pairs are not independent.
@@ -79,7 +79,7 @@ Dense + depth, $\lambda_d=4.0$ & \StrongSuccess & \StrongPair \\
 \textbf{Diagnosis.} On 392 conservative validation pairs from 41 scenes, the selected model ranks both target centers correctly in 62.5\% of pairs using the fused score. Forced-GT-center geometry passes IoU $>0.25$ for both prompts in 90.3\%. This diagnostic suggests that locating the correct grasp peak is a larger bottleneck than geometry at labeled centers. Forty sampled pseudo-depth maps show object structure but noisy thin-object boundaries. The 0.01 and 4.0 depth weights yield initial adapter depth/grasp gradient ratios of 0.0023\% and 1.03\%. \ResultInterpretation\
 
 \section{Conclusion}
-PaG-Grasp predicts a planar rectangle from RGB and text using frozen backbones and two dense heads. \ConclusionFinding\ The study uses a custom synthetic split, one seed, and 2D rectangle success rather than robot execution. Code: \url{https://github.com/WisdomF0/PaG-Grasp}.
+PaG-Grasp predicts planar grasps from RGB and text with frozen backbones. Adapter-only depth supervision gave no reliable gain, so we retain the original checkpoint. Depth-conditioned vision-language grounding remains untested. This one-seed synthetic study measures 2D rectangles rather than robot success. Code: \url{https://github.com/WisdomF0/PaG-Grasp}.
 
 {\footnotesize\bibliographystyle{ieeenat_fullname}\bibliography{refs}}
 \end{document}

@@ -15,6 +15,7 @@
 - Direct RGB+text inference on one final-set example chooses the same top-1 center as cached evaluation; the largest parameter discrepancy is 0.00132 source pixels (`live_inference_check.json`). This tiny numeric difference is consistent with the cached half-precision backbone feature path.
 - Published split copies have the SHA-256 values in `split_sha256.txt`; the protected checkpoint hash is unchanged.
 - The added comparison uses the same final test manifest and pair file for six fixed rows. `docs/logs/figures/comparison_metrics.json` records all pass counts, scene-bootstrap intervals, split hashes and the 3,000-draw seed. `docs/logs/figures/case_index.json` records exact qualitative sample keys and prompts. No new result was used to replace the selected checkpoint.
+- The 2026-11-29 writing revision explains the depth motivation and intended VLM integration while identifying the implemented adapter-only supervision on frozen backbones. The revised PDF and its one-file ZIP passed the two-page and archive-integrity checks; see `depth_motivation_revision.md`.
 
 Only the named paper PDF is intended to be emailed to HR, as the programming-test instructions request. The GitHub repository hosts source and supporting material.
 
